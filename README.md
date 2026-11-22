@@ -4,6 +4,8 @@ A personal learning workspace for applied AI — prompt engineering, agent skill
 and AI-assisted tooling. Each topic lives in its own numbered folder, and the tooling here is
 written to be shared with other QA and Dev folks rather than kept to myself.
 
+> Repository: <https://github.com/rans8886/AI_Enterprise>
+
 ## Projects
 
 | Folder | What it is | State |
@@ -40,24 +42,30 @@ AI_Enterprise/
 │   ├── Objective.md                      # original brief
 │   ├── 01_TestCreatorMCP.plan.md         # implementation plan
 │   ├── README.md                         # full docs + corpus statistics
-│   ├── pyproject.toml / uv.lock
+│   ├── pyproject.toml / uv.lock / .python-version
 │   ├── data/
 │   │   └── vwo_5000_test_cases.csv       # the corpus — source of truth, never modified
 │   ├── docs/
 │   │   ├── SHARING.md                    # per-host setup
 │   │   └── TOOL_REFERENCE.md             # every tool and its filters
 │   ├── src/testcreator_mcp/              # server, query, coverage, validate, render, drafts
-│   └── tests/
+│   └── tests/                            # 78 tests (build, query, coverage, validate, server)
 │
 └── 006_JobTrackerAI/                     # Job Tracker — React / Vite
     ├── README.md                         # data model + feature notes
-    ├── index.html / vite.config.js
+    ├── prompt.md                         # the build prompt
+    ├── index.html / vite.config.js / .oxlintrc.json
+    ├── public/
+    │   └── favicon.svg
     └── src/
-        ├── App.jsx, db.js, constants.js
-        ├── components/                   # Board, Column, JobCard, JobForm, Toolbar, dialogs
+        ├── App.jsx, main.jsx, db.js, constants.js, index.css
+        ├── components/                   # Board, Column, JobCard, JobForm, Toolbar, dialogs, Icons
         ├── hooks/                        # useJobs (CRUD + ordering), useTheme
         └── lib/                          # dates, job record helpers
 ```
+
+The corpus CSV is committed; only generated artefacts (`data/*.db`, `node_modules/`, `dist/`,
+`.venv/`) are gitignored.
 
 ## Running the projects
 
@@ -68,11 +76,16 @@ cd 005_MCP_Create_Vibe
 uv sync                          # uv fetches Python 3.12 and installs fastmcp
 uv run testcreator-build-index   # CSV -> data/testcases.db (also auto-built on first start)
 uv run testcreator-mcp           # serve over stdio
+uv run pytest                    # 78 tests, builds its own temp index
 ```
+
+For a single shared server instead of per-machine installs, run
+`uv run testcreator-mcp --transport http --host 0.0.0.0 --port 8000` and point clients at
+`http://<host>:8000/mcp` (unauthenticated — trusted networks only).
 
 The root `.mcp.json` already points hosts at this server, so no per-machine configuration is
 needed. See `docs/SHARING.md` for host-specific setup and `docs/TOOL_REFERENCE.md` for the tool
-surface. The corpus CSV is committed; only the generated `data/*.db` is gitignored.
+surface.
 
 ### Job Tracker (`006_JobTrackerAI`)
 

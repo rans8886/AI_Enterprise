@@ -16,6 +16,7 @@ written to be shared with other QA and Dev folks rather than kept to myself.
 | [`004_MCP_Basics`](./004_MCP_Basics) | MCP fundamentals: the host / client / server split, and the tools (actions) vs. resources (read-only) vs. prompts (reusable recipes) model. | Notes |
 | [`005_MCP_Create_Vibe`](./005_MCP_Create_Vibe) | **TestCreator MCP** — a shareable [FastMCP](https://gofastmcp.com) server that turns 5,000 VWO test cases into a grounded, queryable library, with guard-railed tooling for authoring new cases in the same house style. | Runnable |
 | [`006_JobTrackerAI`](./006_JobTrackerAI) | **Job Tracker** — a local-first Kanban board for job applications. React + Vite + Tailwind, all data in IndexedDB, no backend. | Runnable |
+| [`16_AI_Agent_CrewAI`](./16_AI_Agent_CrewAI) | CrewAI architecture: how a **crew** coordinates **tasks** carried out by **agents**, and how the parts map to Python. Covers the agent (`role`, `goal`, `backstory`, `tools`, `llm`), the task (`description`, `expected_output`, `context`), the crew and its sequential vs. hierarchical process, and an end-to-end requirements → draft → review → proposed-test-cases sketch. | Notes (diagrams) |
 
 ## Repository structure
 
@@ -51,17 +52,22 @@ AI_Enterprise/
 │   ├── src/testcreator_mcp/              # server, query, coverage, validate, render, drafts
 │   └── tests/                            # 78 tests (build, query, coverage, validate, server)
 │
-└── 006_JobTrackerAI/                     # Job Tracker — React / Vite
-    ├── README.md                         # data model + feature notes
-    ├── prompt.md                         # the build prompt
-    ├── index.html / vite.config.js / .oxlintrc.json
-    ├── public/
-    │   └── favicon.svg
-    └── src/
-        ├── App.jsx, main.jsx, db.js, constants.js, index.css
-        ├── components/                   # Board, Column, JobCard, JobForm, Toolbar, dialogs, Icons
-        ├── hooks/                        # useJobs (CRUD + ordering), useTheme
-        └── lib/                          # dates, job record helpers
+├── 006_JobTrackerAI/                     # Job Tracker — React / Vite
+│   ├── README.md                         # data model + feature notes
+│   ├── prompt.md                         # the build prompt
+│   ├── index.html / vite.config.js / .oxlintrc.json
+│   ├── public/
+│   │   └── favicon.svg
+│   └── src/
+│       ├── App.jsx, main.jsx, db.js, constants.js, index.css
+│       ├── components/                   # Board, Column, JobCard, JobForm, Toolbar, dialogs, Icons
+│       ├── hooks/                        # useJobs (CRUD + ordering), useTheme
+│       └── lib/                          # dates, job record helpers
+│
+└── 16_AI_Agent_CrewAI/                   # CrewAI architecture — diagrams
+    ├── crew-arch.png                     # full diagram: agents, tasks, crew, process
+    ├── image-simple.png                  # crew → agents + tasks → CrewOutput
+    └── image (9).png                     # hand-drawn agents/tasks sketch
 ```
 
 The corpus CSV is committed; only generated artefacts (`data/*.db`, `node_modules/`, `dist/`,

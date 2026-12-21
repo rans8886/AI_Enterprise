@@ -1,0 +1,7 @@
+# Python virtualenvs (uv and venv both land here)
+.venv/
+venv/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db

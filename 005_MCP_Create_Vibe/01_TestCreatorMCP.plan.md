@@ -86,7 +86,7 @@ src/testcreator_mcp/server.py  FastMCP app → tools / resources / prompts
 
 All tools return JSON-serializable dicts. Every retrieved row carries `issue_key`, `component`
 and `test_type` so any assertion the host model makes is traceable back to a source row —
-consistent with `02_LLM_BASIC/ANTI-HALLUCINATION.rules.md`.
+consistent with `001_LLM_BASIC/ANTI-HALLUCINATION.rules.md`.
 
 ### A. Discovery / metadata
 

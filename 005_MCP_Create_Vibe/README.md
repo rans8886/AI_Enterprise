@@ -17,7 +17,7 @@ The corpus CSV is the single source of truth and is never modified. A build step
 into SQLite with an FTS5 index and a facet table of every valid filter value. Tools
 retrieve, analyse and validate; the host model does the writing, guided by real exemplars
 and a validator that rejects invented modules, bad enum values and ungrounded assertions.
-That keeps generated cases traceable — see `02_LLM_BASIC/ANTI-HALLUCINATION.rules.md`.
+That keeps generated cases traceable — see `001_LLM_BASIC/ANTI-HALLUCINATION.rules.md`.
 
 ## Quickstart
 

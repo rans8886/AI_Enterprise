@@ -10,18 +10,19 @@ written to be shared with other QA and Dev folks rather than kept to myself.
 
 | Folder | What it is | State |
 | --- | --- | --- |
-| [`001_Prompt_Engineering`](./001_Prompt_Engineering) | A worked breakdown of the **RICE POT** prompt framework (Role, Instructions, Context, Example, Parameters, Output, Tone) applied to a Salesforce login-automation brief — including what each layer demands and the constraints that matter. | Notes |
-| [`02_LLM_BASIC`](./02_LLM_BASIC) | Grounding rules for LLM output: `ANTI-HALLUCINATION.rules.md` restricts a model to supplied input only, requires every assertion to be traceable, labels inferences, and fixes the output format. | Notes |
-| [`003_SKILL`](./003_SKILL) | Agent Skills research: where `SKILL.md` packages are discovered by each coding agent (Claude Code, Cursor, Copilot, Kiro, OpenCode, …) and why `.agents/skills` is the portable choice. | Notes |
-| [`004_MCP_Basics`](./004_MCP_Basics) | MCP fundamentals: the host / client / server split, and the tools (actions) vs. resources (read-only) vs. prompts (reusable recipes) model. | Notes |
+| [`001_LLM_BASIC`](./001_LLM_BASIC) | Grounding rules for LLM output: `ANTI-HALLUCINATION.rules.md` restricts a model to supplied input only, requires every assertion to be traceable, labels inferences, and fixes the output format. | Notes |
+| [`002_Prompt_Engineering`](./002_Prompt_Engineering) | A worked breakdown of the **RICE POT** prompt framework (Role, Instructions, Context, Example, Parameters, Output, Tone) applied to a Salesforce login-automation brief — including what each layer demands and the constraints that matter. | Notes |
 | [`005_MCP_Create_Vibe`](./005_MCP_Create_Vibe) | **TestCreator MCP** — a shareable [FastMCP](https://gofastmcp.com) server that turns 5,000 VWO test cases into a grounded, queryable library, with guard-railed tooling for authoring new cases in the same house style. | Runnable |
 | [`006_JobTrackerAI`](./006_JobTrackerAI) | **Job Tracker** — a local-first Kanban board for job applications. React + Vite + Tailwind, all data in IndexedDB, no backend. | Runnable |
+| [`013_MCP_Basics`](./013_MCP_Basics) | MCP fundamentals: the host / client / server split, and the tools (actions) vs. resources (read-only) vs. prompts (reusable recipes) model. | Notes |
+| [`SKILL`](./SKILL) | Agent Skills research: where `SKILL.md` packages are discovered by each coding agent (Claude Code, Cursor, Copilot, Kiro, OpenCode, …) and why `.agents/skills` is the portable choice. | Notes |
 | [`16_AI_Agent_CrewAI`](./16_AI_Agent_CrewAI) | CrewAI architecture: how a **crew** coordinates **tasks** carried out by **agents**, and how the parts map to Python. Covers the agent (`role`, `goal`, `backstory`, `tools`, `llm`), the task (`description`, `expected_output`, `context`), the crew and its sequential vs. hierarchical process, and an end-to-end requirements → draft → review → proposed-test-cases sketch. | Notes (diagrams) |
 
 ## Repository structure
 
 ```text
 AI_Enterprise/
+├── .gitignore                            # venvs and OS cruft; per-project ignores cover the rest
 ├── .mcp.json                             # MCP server registrations shared by every host
 ├── .commandcode/                         # Command Code agent configuration
 │   ├── settings.json                     # permissions
@@ -29,15 +30,15 @@ AI_Enterprise/
 │   │   └── testplan-create/              # Agent Skill (SKILL.md + references/assets)
 │   └── taste/                            # coding preferences learned from sessions
 │
-├── 001_Prompt_Engineering/
-│   └── RICE POT Prompt.md
-├── 02_LLM_BASIC/
+├── 001_LLM_BASIC/
 │   └── ANTI-HALLUCINATION.rules.md
-├── 003_SKILL/
+├── 002_Prompt_Engineering/
+│   └── RICE POT Prompt.md
+├── 013_MCP_Basics/
+│   └── MCP_Docs.md
+├── SKILL/
 │   ├── SKILL_FILE_PATH.md                # per-agent SKILL.md locations
 │   └── SkillDefination.png
-├── 004_MCP_Basics/
-│   └── MCP_Docs.md
 │
 ├── 005_MCP_Create_Vibe/                  # TestCreator MCP — Python / FastMCP
 │   ├── Objective.md                      # original brief
@@ -67,11 +68,12 @@ AI_Enterprise/
 └── 16_AI_Agent_CrewAI/                   # CrewAI architecture — diagrams
     ├── crew-arch.png                     # full diagram: agents, tasks, crew, process
     ├── image-simple.png                  # crew → agents + tasks → CrewOutput
-    └── image (9).png                     # hand-drawn agents/tasks sketch
+    ├── image (9).png                     # hand-drawn agents/tasks sketch
+    └── .commandcode/                     # per-project agent settings + taste
 ```
 
 The corpus CSV is committed; only generated artefacts (`data/*.db`, `node_modules/`, `dist/`,
-`.venv/`) are gitignored.
+`.venv/`, `venv/`) are gitignored.
 
 ## Running the projects
 
@@ -118,6 +120,7 @@ between machines.
   format, with `references/` (checklists, templates) and `assets/`.
 - **`.commandcode/taste/taste.md`** — preferences learned from working sessions, kept in version
   control deliberately so they travel with the repo.
+- **`16_AI_Agent_CrewAI/.commandcode/`** — the same settings/taste pair scoped to that project.
 
 ## Conventions
 

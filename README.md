@@ -12,8 +12,10 @@ written to be shared with other QA and Dev folks rather than kept to myself.
 | --- | --- | --- |
 | [`001_LLM_BASIC`](./001_LLM_BASIC) | Grounding rules for LLM output: `ANTI-HALLUCINATION.rules.md` restricts a model to supplied input only, requires every assertion to be traceable, labels inferences, and fixes the output format. | Notes |
 | [`002_Prompt_Engineering`](./002_Prompt_Engineering) | A worked breakdown of the **RICE POT** prompt framework (Role, Instructions, Context, Example, Parameters, Output, Tone) applied to a Salesforce login-automation brief — including what each layer demands and the constraints that matter. | Notes |
+| [`003_Local_TC_Generator`](./003_Local_TC_Generator) | **Local TC Generator** — spec and prompt set for a two-screen Streamlit app that turns a Jira ticket ID into test-case drafts: credentials and provider live in a Settings screen, generation runs on a local Ollama model (`gemma3:1b`) with Groq as an explicit fallback, and the output follows the markdown template in `templates/`. Includes the original brief, the RICE POT rewrite, and the template the LLM fills. | Prompts / spec |
 | [`005_MCP_Create_Vibe`](./005_MCP_Create_Vibe) | **TestCreator MCP** — a shareable [FastMCP](https://gofastmcp.com) server that turns 5,000 VWO test cases into a grounded, queryable library, with guard-railed tooling for authoring new cases in the same house style. | Runnable |
 | [`006_JobTrackerAI`](./006_JobTrackerAI) | **Job Tracker** — a local-first Kanban board for job applications. React + Vite + Tailwind, all data in IndexedDB, no backend. | Runnable |
+| [`007_AI_Agents`](./007_AI_Agents) | Agent prompt library — currently **B.L.A.S.T.** (Blueprint, Link, Architect, Stylize, Trigger), a master system prompt that forces discovery questions and a JSON data schema before any code is written, plus the kickoff prompt used to drive a Jira → test-plan agent through it. | Prompts |
 | [`013_MCP_Basics`](./013_MCP_Basics) | MCP fundamentals: the host / client / server split, and the tools (actions) vs. resources (read-only) vs. prompts (reusable recipes) model. | Notes |
 | [`SKILL`](./SKILL) | Agent Skills research: where `SKILL.md` packages are discovered by each coding agent (Claude Code, Cursor, Copilot, Kiro, OpenCode, …) and why `.agents/skills` is the portable choice. | Notes |
 | [`16_AI_Agent_CrewAI`](./16_AI_Agent_CrewAI) | CrewAI architecture: how a **crew** coordinates **tasks** carried out by **agents**, and how the parts map to Python. Covers the agent (`role`, `goal`, `backstory`, `tools`, `llm`), the task (`description`, `expected_output`, `context`), the crew and its sequential vs. hierarchical process, and an end-to-end requirements → draft → review → proposed-test-cases sketch. | Notes (diagrams) |
@@ -22,7 +24,7 @@ written to be shared with other QA and Dev folks rather than kept to myself.
 
 ```text
 AI_Enterprise/
-├── .gitignore                            # venvs and OS cruft; per-project ignores cover the rest
+├── .gitignore                            # venvs, OS cruft, and local credentials
 ├── .mcp.json                             # MCP server registrations shared by every host
 ├── .commandcode/                         # Command Code agent configuration
 │   ├── settings.json                     # permissions
@@ -34,6 +36,17 @@ AI_Enterprise/
 │   └── ANTI-HALLUCINATION.rules.md
 ├── 002_Prompt_Engineering/
 │   └── RICE POT Prompt.md
+├── 003_Local_TC_Generator/               # Local TC Generator — prompts / spec only
+│   ├── src/pages/
+│   │   ├── Prompt.md                     # original build brief (verbatim)
+│   │   ├── Finetune_Prompt.md            # same brief rewritten as RICE POT
+│   │   └── Application_Screenshot.jpg
+│   └── templates/
+│       └── testcase_creator.md           # strict markdown table the LLM must fill
+├── 007_AI_Agents/
+│   └── Test-Plan-Agent-BLAST/
+│       ├── BLAST.md                      # B.L.A.S.T. master system prompt
+│       └── Prompt_Used.md                # kickoff prompt: Jira ID -> test plan
 ├── 013_MCP_Basics/
 │   └── MCP_Docs.md
 ├── SKILL/
@@ -129,3 +142,6 @@ between machines.
 - Runnable projects carry their own `README.md` with setup, usage, and design notes; documentation-only
   topics keep their material in place.
 - Agent configuration is committed alongside the code rather than gitignored.
+- Credentials are local-only: `JIRA_Details.txt` (Jira URL, email, API token) and any `.env` stay
+  untracked and gitignored. Nothing in the repo should carry a token — prompts and specs reference
+  where a key comes from, never the key itself.

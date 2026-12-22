@@ -10,3 +10,4 @@
 - Prefers to author document/spec content (e.g. a project's `prompt.md`) themselves rather than have the agent synthesize or reconstruct it from prior context — chose to paste the text in manually when offered an auto-filled version. Confidence: 0.5
 - Supplies secrets and credentials himself via a gitignored `.env` file; the agent should plan around `.env` keys and never hardcode or invent real credentials. Confidence: 0.6
 - Dislikes being asked for permission/approval to act — expects the agent to just do the requested file write or action ("do not ask for permission"). Confidence: 0.65
+- Expects the agent to validate its work by actually running the application locally before reporting done, not just writing the code. Confidence: 0.55

@@ -6,6 +6,11 @@ venv/
 .DS_Store
 Thumbs.db
 
+# Python caches
+__pycache__/
+*.pyc
+
 # Local credentials — never commit
 JIRA_Details.txt
 .env
+config.json

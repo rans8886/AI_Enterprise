@@ -10,6 +10,9 @@ Thumbs.db
 __pycache__/
 *.pyc
 
+# Local intermediate artifacts
+.tmp/
+
 # Local credentials — never commit
 JIRA_Details.txt
 .env

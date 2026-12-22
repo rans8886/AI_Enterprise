@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System — Jira Test Plan Creator</title>
+  <link rel="stylesheet" href="../../007_AI_Agents/Test-Plan-Agent-BLAST/assets/styles.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1.5rem 4rem;
+      background: var(--tp-bg);
+      color: var(--tp-ink);
+      font-family: var(--tp-font-sans);
+      line-height: 1.5;
+    }
+    .ds-wrap { max-width: 1040px; margin: 0 auto; }
+    .ds-section {
+      border: 1px solid var(--tp-border);
+      background: var(--tp-surface);
+      border-radius: var(--tp-radius-xl);
+      padding: 1.25rem 1.4rem;
+      margin: 1.25rem 0;
+    }
+    .ds-section h2 { font-size: var(--tp-text-lg); margin: 0 0 1rem; }
+    .ds-label {
+      color: var(--tp-muted);
+      font-size: var(--tp-text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+    }
+    .ds-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 0.75rem;
+    }
+    .ds-swatch {
+      border: 1px solid var(--tp-border);
+      border-radius: var(--tp-radius-md);
+      overflow: hidden;
+      background: var(--tp-surface);
+    }
+    .ds-swatch-color { height: 56px; border-bottom: 1px solid var(--tp-border); }
+    .ds-swatch-meta { padding: 0.5rem 0.6rem; font-size: var(--tp-text-xs); }
+    .ds-swatch-meta code { font-family: var(--tp-font-mono); display: block; color: var(--tp-ink); }
+    .ds-swatch-meta span { color: var(--tp-muted); }
+    .ds-type-row { display: flex; align-items: baseline; gap: 1rem; padding: 0.35rem 0; border-bottom: 1px solid var(--tp-border); }
+    .ds-type-row:last-child { border-bottom: 0; }
+    .ds-type-meta { width: 150px; flex-shrink: 0; color: var(--tp-muted); font-size: var(--tp-text-xs); font-family: var(--tp-font-mono); }
+    .ds-type-sample-h1 { font-size: var(--tp-text-xl); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; }
+    .ds-type-sample-h2 { font-size: var(--tp-text-lg); font-weight: 700; }
+    .ds-type-sample-body { font-size: var(--tp-text-base); }
+    .ds-type-sample-xs { font-size: var(--tp-text-xs); color: var(--tp-muted); }
+    .ds-type-sample-mono { font-family: var(--tp-font-mono); font-size: var(--tp-text-sm); background: var(--tp-example-bg); border: 1px solid var(--tp-border); border-radius: var(--tp-radius-sm); padding: 0.3rem 0.5rem; }
+    .ds-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .ds-btn {
+      min-height: 2.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--tp-radius-md);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ds-btn-primary { background: var(--tp-accent); border: 1px solid var(--tp-accent); color: var(--tp-surface); }
+    .ds-btn-secondary { background: var(--tp-surface); border: 1px solid var(--tp-border); color: var(--tp-ink); }
+    .ds-btn-download { background: var(--tp-surface); border: 1px solid var(--tp-border); color: var(--tp-ink); }
+    .ds-btn-download:hover { border-color: var(--tp-accent); }
+    .ds-radius-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .ds-radius-box { width: 110px; height: 64px; border: 1px solid var(--tp-border); background: var(--tp-bg); display: flex; align-items: center; justify-content: center; font-size: var(--tp-text-xs); color: var(--tp-muted); }
+    .ds-stack { display: grid; gap: 0.75rem; }
+    .ds-note { color: var(--tp-muted); font-size: var(--tp-text-xs); margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="ds-wrap">
+    <header class="tp-header">
+      <div>
+        <h1>Jira Test Plan Creator</h1>
+        <p class="tp-subtitle">Design system preview populated from the live application stylesheet tokens.</p>
+      </div>
+      <div class="tp-badges">
+        <span class="tp-badge tp-badge-ok"><span class="tp-dot"></span>Jira: Configured</span>
+        <span class="tp-badge tp-badge-warn"><span class="tp-dot"></span>Groq: Missing</span>
+      </div>
+    </header>
+
+    <section class="ds-section">
+      <div class="ds-label">Color tokens</div>
+      <div class="ds-swatches">
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-bg)"></div><div class="ds-swatch-meta"><code>--tp-bg</code><span>#f4f2ed</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-surface)"></div><div class="ds-swatch-meta"><code>--tp-surface</code><span>#ffffff</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-sidebar-bg)"></div><div class="ds-swatch-meta"><code>--tp-sidebar-bg</code><span>#eeece6</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-example-bg)"></div><div class="ds-swatch-meta"><code>--tp-example-bg</code><span>#efede7</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-ink)"></div><div class="ds-swatch-meta"><code>--tp-ink</code><span>#1a2521</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-muted)"></div><div class="ds-swatch-meta"><code>--tp-muted</code><span>#5c6963</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-border)"></div><div class="ds-swatch-meta"><code>--tp-border</code><span>#dcd7cc</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-accent)"></div><div class="ds-swatch-meta"><code>--tp-accent</code><span>#0c6b5b</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-accent-strong)"></div><div class="ds-swatch-meta"><code>--tp-accent-strong</code><span>#084c42</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-ok-bg)"></div><div class="ds-swatch-meta"><code>--tp-ok-bg</code><span>#e2efe9</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-ok-ink)"></div><div class="ds-swatch-meta"><code>--tp-ok-ink</code><span>#14513f</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-ok-border)"></div><div class="ds-swatch-meta"><code>--tp-ok-border</code><span>#bfd9cd</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-warn-bg)"></div><div class="ds-swatch-meta"><code>--tp-warn-bg</code><span>#f6ead6</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-warn-ink)"></div><div class="ds-swatch-meta"><code>--tp-warn-ink</code><span>#7a4d0d</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-warn-border)"></div><div class="ds-swatch-meta"><code>--tp-warn-border</code><span>#e3c999</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-error-bg)"></div><div class="ds-swatch-meta"><code>--tp-error-bg</code><span>#f7e4e0</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-error-ink)"></div><div class="ds-swatch-meta"><code>--tp-error-ink</code><span>#8a2f20</span></div></div>
+        <div class="ds-swatch"><div class="ds-swatch-color" style="background: var(--tp-error-border)"></div><div class="ds-swatch-meta"><code>--tp-error-border</code><span>#ddb6ac</span></div></div>
+      </div>
+      <p class="ds-note">Swatches reference the live CSS custom properties from assets/styles.css. No colors are redeclared here.</p>
+    </section>
+
+    <section class="ds-section">
+      <div class="ds-label">Typography</div>
+      <div class="ds-type-row"><div class="ds-type-meta">--tp-text-xl</div><div class="ds-type-sample-h1">Page heading</div></div>
+      <div class="ds-type-row"><div class="ds-type-meta">--tp-text-lg</div><div class="ds-type-sample-h2">Empty state heading</div></div>
+      <div class="ds-type-row"><div class="ds-type-meta">--tp-text-base</div><div class="ds-type-sample-body">Body text and subtitles.</div></div>
+      <div class="ds-type-row"><div class="ds-type-meta">--tp-text-xs / --tp-muted</div><div class="ds-type-sample-xs">Captions, badges, ticket meta.</div></div>
+      <div class="ds-type-row"><div class="ds-type-meta">--tp-font-mono</div><div class="ds-type-sample-mono">create a test plan for KAN-3</div></div>
+      <p class="ds-note">Sans: Segoe UI / system stack (--tp-font-sans). Mono: ui-monospace stack (--tp-font-mono).</p>
+    </section>
+
+    <section class="ds-section">
+      <div class="ds-label">Components</div>
+      <div class="ds-stack">
+        <div class="tp-ticket">
+          <div class="tp-ticket-top">
+            <a class="tp-ticket-key" href="#" onclick="return false">KAN-3</a>
+            <span class="tp-ticket-summary">Get ready for your team</span>
+          </div>
+          <div class="tp-ticket-meta">Task · Priority Low · To Do</div>
+        </div>
+        <div class="tp-empty">
+          <h2>Create a test plan from any Jira ticket</h2>
+          <p>Enter a request with a Jira key. The app fetches the ticket, reads its summary, description, and acceptance criteria, then drafts a structured test plan with Groq.</p>
+          <span class="tp-example">create a test plan for KAN-3</span>
+          <span class="tp-example">draft 5 test cases for KAN-3</span>
+        </div>
+        <div class="tp-error"><strong>Could not create the test plan.</strong>Jira resource not found (404). Check the ticket key and Jira URL.<div class="tp-meta" style="margin-top:0.4rem">Code: JIRA_NOT_FOUND · Stage: fetch_ticket</div></div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <div class="ds-label">Buttons</div>
+      <div class="ds-row">
+        <button class="ds-btn ds-btn-primary" type="button">Create plan</button>
+        <button class="ds-btn ds-btn-secondary" type="button">Save settings</button>
+        <button class="ds-btn ds-btn-download" type="button">Download Markdown</button>
+        <button class="ds-btn ds-btn-download" type="button">Download JSON</button>
+      </div>
+      <p class="ds-note">Focus ring uses --tp-accent (2px, 2px offset) from the linked stylesheet.</p>
+    </section>
+
+    <section class="ds-section">
+      <div class="ds-label">Radii</div>
+      <div class="ds-radius-row">
+        <div class="ds-radius-box" style="border-radius: var(--tp-radius-sm)">--tp-radius-sm<br>6px</div>
+        <div class="ds-radius-box" style="border-radius: var(--tp-radius-md)">--tp-radius-md<br>8px</div>
+        <div class="ds-radius-box" style="border-radius: var(--tp-radius-lg)">--tp-radius-lg<br>10px</div>
+        <div class="ds-radius-box" style="border-radius: var(--tp-radius-xl)">--tp-radius-xl<br>12px</div>
+      </div>
+      <p class="ds-note">Spacing, line-height, and font-weight literals are documented as not yet tokenized in design-system.md.</p>
+    </section>
+  </div>
+</body>
+</html>

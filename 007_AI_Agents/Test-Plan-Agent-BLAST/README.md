@@ -19,9 +19,12 @@ See `ARCHITECTURE.md` for the full whole-system architecture, request lifecycle,
 - `orchestrator.py` — Layer 2 navigation (parse, validate, fetch, prompt, LLM, validate, render, save).
 - `tools/` — Layer 3 deterministic tools (`fetch_ticket.py`, `build_prompt.py`, `llm_client.py`, `render_plan.py`, `errors.py`).
 - `app.py` — Streamlit UI with sidebar connection settings.
-- `templates/test_plan_template.md` — Prompt template.
+- `assets/styles.css` — UI design tokens and component styles.
+- `.streamlit/config.toml` — Streamlit theme tokens (light, teal accent, warm neutral canvas).
+- `templates/test_plan_template.md` — Prompt template with strict JSON contract.
 - `config_store.py` — `.env` seeding plus `config.json` runtime settings.
-- Project memory — `task_plan.md`, `findings.md`, `progress.md`, `LLM.md`.
+- `task_plan.md`, `findings.md`, `progress.md`, `LLM.md` — B.L.A.S.T. project memory and constitution.
+- `ARCHITECTURE.md` — whole-system architecture, data flow, contracts, extension guide, glossary.
 
 ## Setup
 

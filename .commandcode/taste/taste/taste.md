@@ -8,6 +8,7 @@
 - Wants the workspace root README kept accurate and in sync with the actual repo structure — a single index of every project folder with real descriptions, a directory tree, and setup commands for each runnable project. Confidence: 0.6
 - Builds tooling intended to be shareable with other QA and Dev team members, not just for personal use. Confidence: 0.6
 - Prefers to author document/spec content (e.g. a project's `prompt.md`) themselves rather than have the agent synthesize or reconstruct it from prior context — chose to paste the text in manually when offered an auto-filled version. Confidence: 0.5
-- Supplies secrets and credentials himself via a gitignored `.env` file; the agent should plan around `.env` keys and never hardcode or invent real credentials. Confidence: 0.6
+- Supplies secrets and credentials himself via a gitignored `.env` file; the agent should plan around `.env` keys and never hardcode or invent real credentials. Confidence: 0.7
+- Expects the agent to verify nothing sensitive is committed before pushing to git: `.env`, `config.json`, and any file mentioning Groq/Jira tokens must stay excluded, and the staged diff should be scanned for real credential values (only placeholders like `.env.example` may go in). Confidence: 0.75
 - Dislikes being asked for permission/approval to act — expects the agent to just do the requested file write or action ("do not ask for permission"). Confidence: 0.65
 - Expects the agent to validate its work by actually running the application locally before reporting done, not just writing the code. Confidence: 0.55

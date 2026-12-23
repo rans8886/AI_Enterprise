@@ -1,0 +1,157 @@
+{
+  "name": "Create_JIRA_Ticket",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -224,
+        -96
+      ],
+      "id": "b4176cee-3a2a-4f6e-8278-7bb0c47d0451",
+      "name": "When chat message received",
+      "webhookId": "4d28dcaf-7463-4815-b98d-b40a5415f98f"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        16,
+        -144
+      ],
+      "id": "15046eac-f7db-48f0-b16b-8140d721d9e1",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        64
+      ],
+      "id": "1d7d114d-afe4-49e5-855e-6a427dd47cad",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "JkBa5iTHBYN47s7K",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "project": {
+          "__rl": true,
+          "value": "10001",
+          "mode": "list",
+          "cachedResultName": "AI-JIRA-ENTERPRISE"
+        },
+        "issueType": {
+          "__rl": true,
+          "value": "10008",
+          "mode": "list",
+          "cachedResultName": "Task"
+        },
+        "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.jiraTool",
+      "typeVersion": 1,
+      "position": [
+        192,
+        32
+      ],
+      "id": "acb5fb43-7052-4561-a6c1-1ac22b675fca",
+      "name": "Create an issue in Jira Software",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "UkIH1jzVdnImtfOy",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        32,
+        64
+      ],
+      "id": "09a186e4-1fdd-44e7-ac29-cd4d9ce4efd5",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an issue in Jira Software": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1c48cd82-4e01-489e-8914-8266a5055473",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "21108362bfd8914c1cc683e5bae47825d41181df978b62c8a5afa6390cb023a5"
+  },
+  "nodeGroups": [],
+  "id": "q84XUyCULWrtgttu",
+  "tags": []
+}

@@ -16,6 +16,7 @@ written to be shared with other QA and Dev folks rather than kept to myself.
 | [`005_MCP_Create_Vibe`](./005_MCP_Create_Vibe) | **TestCreator MCP** — a shareable [FastMCP](https://gofastmcp.com) server that turns 5,000 VWO test cases into a grounded, queryable library, with guard-railed tooling for authoring new cases in the same house style. | Runnable |
 | [`005_JobTrackerAI`](./005_JobTrackerAI) | **Job Tracker** — a local-first Kanban board for job applications. React + Vite + Tailwind, all data in IndexedDB, no backend. | Runnable |
 | [`007_AI_Agents`](./007_AI_Agents) | Agent prompt library and the **Jira Test Plan Creator** built with **B.L.A.S.T.** (Blueprint, Link, Architect, Stylize, Trigger). The Streamlit app runs a three-layer pipeline: parse a Jira ID → fetch the ticket → build a prompt → generate a validated JSON test plan with Groq (`openai/gpt-oss-20b`) → render Markdown/JSON downloads. Includes B.L.A.S.T. docs, SOPs, tools, tests/verification notes, and `ARCHITECTURE.md`. | Runnable |
+| [`09_LangFlow`](./09_LangFlow) | **LangFlow** — visual builder for LLM flows and agents, run locally in a Python 3.11 venv with the Groq provider bundle (`lfx-bundles[groq]`) installed. Ships an exported flow (`Chat Input → Groq → Chat Output`) and install/run notes. | Runnable |
 | [`013_MCP_Basics`](./013_MCP_Basics) | MCP fundamentals: the host / client / server split, and the tools (actions) vs. resources (read-only) vs. prompts (reusable recipes) model. | Notes |
 | [`SKILL`](./SKILL) | Agent Skills research: where `SKILL.md` packages are discovered by each coding agent (Claude Code, Cursor, Copilot, Kiro, OpenCode, …) and why `.agents/skills` is the portable choice. | Notes |
 | [`16_AI_Agent_CrewAI`](./16_AI_Agent_CrewAI) | CrewAI architecture: how a **crew** coordinates **tasks** carried out by **agents**, and how the parts map to Python. Covers the agent (`role`, `goal`, `backstory`, `tools`, `llm`), the task (`description`, `expected_output`, `context`), the crew and its sequential vs. hierarchical process, and an end-to-end requirements → draft → review → proposed-test-cases sketch. | Notes (diagrams) |
@@ -81,6 +82,11 @@ AI_Enterprise/
 │       ├── .streamlit/config.toml        # Streamlit theme tokens
 │       ├── requirements.txt
 │       └── .env.example                  # placeholder keys only
+├── 09_LangFlow/                          # LangFlow — visual LLM flow builder
+│   ├── Notes.md                          # install + run notes
+│   ├── AIAgents/
+│   │   └── First_LangFlow_Agent.json     # exported flow: Chat Input -> Groq -> Chat Output
+│   └── .venv/                            # gitignored (langflow + lfx-bundles)
 ├── 013_MCP_Basics/
 │   └── MCP_Docs.md
 ├── SKILL/
@@ -171,6 +177,22 @@ For a single shared server instead of per-machine installs, run
 The root `.mcp.json` already points hosts at this server, so no per-machine configuration is
 needed. See `docs/SHARING.md` for host-specific setup and `docs/TOOL_REFERENCE.md` for the tool
 surface.
+
+### LangFlow (`09_LangFlow`)
+
+```powershell
+cd 09_LangFlow
+uv venv .venv --python 3.11
+uv pip install langflow --python .venv\Scripts\python.exe
+uv pip install "lfx-bundles[groq]==1.3.21" --python .venv\Scripts\python.exe   # Groq provider bundle
+$env:LANGFLOW_SUPERUSER="admin"; $env:LANGFLOW_SUPERUSER_PASSWORD="<local password>"
+.venv\Scripts\langflow.exe run --host 127.0.0.1 --port 7860   # http://localhost:7860
+```
+
+LangFlow 1.14 requires `LANGFLOW_SUPERUSER` / `LANGFLOW_SUPERUSER_PASSWORD` at startup (the login
+credentials for the UI). Groq components ship in the `lfx-bundles` metapackage; pin `1.3.21` to match
+LangFlow 1.14.1's `lfx` (`1.4.x` requires `lfx>=1.15`). Never commit the Groq API key — set it in the
+LangFlow UI (Global Variables / node field) or via the `GROQ_API_KEY` environment variable.
 
 ### Job Tracker (`005_JobTrackerAI`)
 
